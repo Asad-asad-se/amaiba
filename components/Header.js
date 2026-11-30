@@ -32,7 +32,7 @@ export default function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-50 bg-cream/95 backdrop-blur border-b border-gold/25">
+    <header className="sticky top-0 z-50 bg-cream border-b border-gold/25">
       {bar && (
         <div className="bg-maroon text-cream text-[.72rem] tracking-[.18em] uppercase text-center py-2 px-4">{bar}</div>
       )}
