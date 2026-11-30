@@ -32,6 +32,7 @@ export default function Header() {
   }
 
   return (
+    <>
     <header className="sticky top-0 z-50 bg-cream border-b border-gold/25">
       {bar && (
         <div className="bg-maroon text-cream text-[.72rem] tracking-[.18em] uppercase text-center py-2 px-4">{bar}</div>
@@ -72,7 +73,7 @@ export default function Header() {
           </div>
         </form>
       )}
-
+    </header>
       {open && (
         <div className="fixed inset-0 z-[80] bg-cream flex flex-col px-7 py-6">
           <div className="flex justify-between items-center">
@@ -89,6 +90,6 @@ export default function Header() {
           </nav>
         </div>
       )}
-    </header>
+    </>
   )
 }
