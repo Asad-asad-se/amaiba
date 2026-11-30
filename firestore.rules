@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Only these logins can manage the shop. Create them in Firebase Auth > Users.
+    function isAdmin() {
+      return request.auth != null &&
+        request.auth.token.email in ['amaibacollection@gmail.com'];
+    }
+
+    match /products/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /orders/{id} {
+      allow create: if request.resource.data.status == 'Pending'
+        && request.resource.data.items is list
+        && request.resource.data.items.size() > 0
+        && request.resource.data.items.size() < 30
+        && request.resource.data.customer.name is string
+        && request.resource.data.customer.name.size() < 100
+        && request.resource.data.total is number;
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}
